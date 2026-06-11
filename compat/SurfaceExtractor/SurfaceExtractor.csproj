@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- The tool itself runs on modern .NET; it only READS the ESAPI .NET
+         Framework DLLs as metadata, so the target framework here is unrelated
+         to what the ESAPI assemblies target. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>esapi-surface</AssemblyName>
+    <RootNamespace>EsapiSurfaceExtractor</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Roslyn. Gives us GetDocumentationCommentId(), which yields the exact
+         M:/P:/T:/F:/E: identifiers that bridge to entries.jsonl. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.9.2" />
+  </ItemGroup>
+
+</Project>
